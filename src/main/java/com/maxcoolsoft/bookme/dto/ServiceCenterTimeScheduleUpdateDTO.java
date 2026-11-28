@@ -1,0 +1,18 @@
+package com.maxcoolsoft.bookme.dto;
+
+import lombok.*;
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
+@ToString
+public class ServiceCenterTimeScheduleUpdateDTO {
+
+    private Integer serviceCenterTimeScheduleId;
+    // Foreign key need to add from ServiceCenterDateSchedule
+    private Integer serviceCenterTimeScheduleDateId;
+    private String serviceCenterTimeScheduleOpeningTime;
+    private String serviceCenterTimeScheduleClosingTime;
+
+}
