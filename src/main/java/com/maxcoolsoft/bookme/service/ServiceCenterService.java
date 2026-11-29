@@ -3,6 +3,7 @@ package com.maxcoolsoft.bookme.service;
 import com.maxcoolsoft.bookme.dto.ServiceCenterDTO;
 import com.maxcoolsoft.bookme.dto.ServiceCenterUpdateDTO;
 import com.maxcoolsoft.bookme.entity.ServiceCenter;
+import com.maxcoolsoft.bookme.entity.ServiceCenterTimeSchedule;
 import com.maxcoolsoft.bookme.repo.ServiceCenterRepo;
 import com.maxcoolsoft.bookme.service.impl.ServiceCenterServiceInterface;
 import org.modelmapper.ModelMapper;
@@ -80,5 +81,18 @@ public class ServiceCenterService implements ServiceCenterServiceInterface {
         List<ServiceCenter> allServiceCenters = serviceCenterRepo.findAllByIsActiveEquals(id);
         List<ServiceCenterDTO> serviceCenterDTOS = modelMapper.map(allServiceCenters, new TypeToken<List<ServiceCenterDTO>>(){}.getType());
         return serviceCenterDTOS;
+    }
+
+    @Override
+    public String deActivateServiceCenter(int serviceCenterId) {
+        if(serviceCenterRepo.existsById(serviceCenterId)){
+            ServiceCenter serviceCenter = serviceCenterRepo.getReferenceById(serviceCenterId);
+            serviceCenter.setIsActive(0);
+
+            serviceCenterRepo.save(serviceCenter);
+            return "Service Center De-Activated";
+        }else{
+            throw new RuntimeException("Service Center not found.");
+        }
     }
 }

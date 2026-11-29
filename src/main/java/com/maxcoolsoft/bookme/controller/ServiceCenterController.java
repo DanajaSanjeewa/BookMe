@@ -53,4 +53,11 @@ public class ServiceCenterController {
         return serviceCenterDTOS;
     }
 
+    @PutMapping(
+            path = {"/deActivateServiceCenter/{id}"}
+    )
+    public String deActivateServiceCenter(@PathVariable (value = "id") int id){
+        return serviceCenterService.deActivateServiceCenter(id);
+    }
+
 }

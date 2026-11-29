@@ -10,6 +10,8 @@ public interface CustomerServiceInterface {
 
     String updateCustomer(CustomerUpdateDTO customerUpdateDTO);
 
+    String deActivateCustomer(int customerId);
+
     CustomerDTO getCustomerById(int customerId);
 
     List<CustomerDTO> getAllCustomers();

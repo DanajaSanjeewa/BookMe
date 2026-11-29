@@ -17,4 +17,6 @@ public interface ServiceCenterTimeScheduleServiceInterface {
     String deleteServiceCenterTimeSchedule(int id);
 
     List<ServiceCenterTimeScheduleDTO> getAllServiceCenterTimeSchedulesByActiveStatus(int id);
+
+    String deActivateServiceCenterTimeSchedule(int id);
 }

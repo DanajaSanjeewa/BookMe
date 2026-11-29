@@ -53,4 +53,10 @@ public class BookingController {
         return bookingDTOS;
     }
 
+    @PutMapping(
+            path = {"/deActivateBooking/{id}"}
+    )
+    public String deActivateBooking(@PathVariable (value = "id") int id){
+        return bookingService.deActivateBooking(id);
+    }
 }

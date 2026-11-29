@@ -52,6 +52,19 @@ public class CustomerService implements CustomerServiceInterface {
     }
 
     @Override
+    public String deActivateCustomer(int customerId) {
+        if(customerRepo.existsById(customerId)){
+            Customer customer = customerRepo.getReferenceById(customerId);
+            customer.setIsActive(0);
+
+            customerRepo.save(customer);
+            return "Customer De-Activated";
+        }else{
+            throw new RuntimeException("Customer not found.");
+        }
+    }
+
+    @Override
     public CustomerDTO getCustomerById(int customerId) {
         if(customerRepo.existsById(customerId)){
             Customer customer = customerRepo.getReferenceById(customerId);

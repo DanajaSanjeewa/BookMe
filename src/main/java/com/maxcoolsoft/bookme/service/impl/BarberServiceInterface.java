@@ -17,4 +17,6 @@ public interface BarberServiceInterface {
     String deleteBarber(int id);
 
     List<BarberDTO> getAllBarbersByActiveStatus(int id);
+
+    String deActivateBarber(int id);
 }

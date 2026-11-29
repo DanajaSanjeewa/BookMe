@@ -13,27 +13,27 @@ import java.util.List;
 @CrossOrigin
 public class BarberServiceSlotController {
     @Autowired
-    private BarberServiceSlotService barberServiceSlot;
+    private BarberServiceSlotService barberServiceSlotService;
     @PostMapping("/saveBarberServiceSlot")
     public String saveBarberServiceSlot(@RequestBody BarberServiceSlotDTO barberServiceSlotDTO){
-        return barberServiceSlot.saveBarberServiceSlot(barberServiceSlotDTO);
+        return barberServiceSlotService.saveBarberServiceSlot(barberServiceSlotDTO);
     }
 
     @PutMapping("/updateBarberServiceSlot")
     public String updateBarberServiceSlot(@RequestBody BarberServiceSlotUpdateDTO barberServiceSlotDTO){
-        return barberServiceSlot.updateBarberServiceSlot(barberServiceSlotDTO);
+        return barberServiceSlotService.updateBarberServiceSlot(barberServiceSlotDTO);
     }
 
     @GetMapping(path = "/get-by-id", params = "barberId")
     public BarberServiceSlotDTO getBarberServiceSlotById(@RequestParam(value = "barberServiceSlotId") int barberServiceSlotId){
-        return barberServiceSlot.getBarberServiceSlotById(barberServiceSlotId);
+        return barberServiceSlotService.getBarberServiceSlotById(barberServiceSlotId);
     }
 
     @GetMapping(
             path = {"/getAllBarberServiceSlots"}
     )
     public List<BarberServiceSlotDTO> getAllBarberServiceSlots(){
-        List<BarberServiceSlotDTO> barberServiceSlotDTOS = barberServiceSlot.getAllBarberServiceSlots();
+        List<BarberServiceSlotDTO> barberServiceSlotDTOS = barberServiceSlotService.getAllBarberServiceSlots();
         return barberServiceSlotDTOS;
     }
 
@@ -41,14 +41,21 @@ public class BarberServiceSlotController {
             path = {"/deleteBarberServiceSlot/{id}"}
     )
     public String deleteBarberServiceSlot(@PathVariable (value = "id") int id){
-        return barberServiceSlot.deleteBarberServiceSlot(id);
+        return barberServiceSlotService.deleteBarberServiceSlot(id);
     }
 
     @GetMapping(
             path = {"/getAllBarberServiceSlotsByActiveStatus/{id}"}
     )
     public List<BarberServiceSlotDTO> getAllBarberServiceSlotsByActiveStatus(@PathVariable (value = "id") int id){
-        List<BarberServiceSlotDTO> barberServiceSlotDTOS = barberServiceSlot.getAllBarberServiceSlotsByActiveStatus(id);
+        List<BarberServiceSlotDTO> barberServiceSlotDTOS = barberServiceSlotService.getAllBarberServiceSlotsByActiveStatus(id);
         return barberServiceSlotDTOS;
+    }
+
+    @PutMapping(
+            path = {"/deActivateBarberServiceSlot/{id}"}
+    )
+    public String deActivateBarberServiceSlot(@PathVariable (value = "id") int id){
+        return barberServiceSlotService.deActivateBarberServiceSlot(id);
     }
 }

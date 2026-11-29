@@ -17,4 +17,6 @@ public interface BookingServiceInterface {
     String deleteBooking(int id);
 
     List<BookingDTO> getAllBookingsByActiveStatus(int id);
+
+    String deActivateBooking(int id);
 }

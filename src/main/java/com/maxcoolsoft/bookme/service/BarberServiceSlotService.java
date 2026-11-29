@@ -3,6 +3,7 @@ package com.maxcoolsoft.bookme.service;
 import com.maxcoolsoft.bookme.dto.*;
 import com.maxcoolsoft.bookme.entity.BarberServiceSlot;
 import com.maxcoolsoft.bookme.entity.BarberServiceSlot;
+import com.maxcoolsoft.bookme.entity.ServiceCenter;
 import com.maxcoolsoft.bookme.repo.BarberServiceSlotRepo;
 import com.maxcoolsoft.bookme.service.impl.BarberServiceSlotServiceInterface;
 import org.modelmapper.ModelMapper;
@@ -80,4 +81,18 @@ public class BarberServiceSlotService implements BarberServiceSlotServiceInterfa
         List<BarberServiceSlotDTO> barberServiceSlots = modelMapper.map(allBarberServiceSlots, new TypeToken<List<BarberServiceSlotDTO>>(){}.getType());
         return barberServiceSlots;
     }
+
+    @Override
+    public String deActivateBarberServiceSlot(int barberServiceSlotId) {
+        if(barberServiceSlotRepo.existsById(barberServiceSlotId)){
+            BarberServiceSlot barberServiceSlot = barberServiceSlotRepo.getReferenceById(barberServiceSlotId);
+            barberServiceSlot.setIsActive(0);
+
+            barberServiceSlotRepo.save(barberServiceSlot);
+            return "Barber Service De-Activated";
+        }else{
+            throw new RuntimeException("Barber Service not found.");
+        }
+    }
+
 }

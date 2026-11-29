@@ -2,6 +2,7 @@ package com.maxcoolsoft.bookme.service;
 
 import com.maxcoolsoft.bookme.dto.BookingDTO;
 import com.maxcoolsoft.bookme.dto.BookingUpdateDTO;
+import com.maxcoolsoft.bookme.entity.BarberServiceSlot;
 import com.maxcoolsoft.bookme.entity.Booking;
 import com.maxcoolsoft.bookme.repo.BookingRepo;
 import com.maxcoolsoft.bookme.service.impl.BookingServiceInterface;
@@ -79,5 +80,18 @@ public class BookingService implements BookingServiceInterface {
         List<Booking> allBooking = bookingRepo.findAll();
         List<BookingDTO> bookingDTOS = modelMapper.map(allBooking, new TypeToken<List<BookingDTO>>(){}.getType());
         return bookingDTOS;
+    }
+
+    @Override
+    public String deActivateBooking(int bookingId) {
+        if(bookingRepo.existsById(bookingId)){
+            Booking booking = bookingRepo.getReferenceById(bookingId);
+            booking.setIsActive(0);
+
+            bookingRepo.save(booking);
+            return "Booking De-Activated";
+        }else{
+            throw new RuntimeException("Booking not found.");
+        }
     }
 }

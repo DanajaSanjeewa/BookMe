@@ -3,6 +3,7 @@ package com.maxcoolsoft.bookme.service;
 import com.maxcoolsoft.bookme.dto.BarberDTO;
 import com.maxcoolsoft.bookme.dto.BarberUpdateDTO;
 import com.maxcoolsoft.bookme.entity.Barber;
+import com.maxcoolsoft.bookme.entity.Customer;
 import com.maxcoolsoft.bookme.repo.BarberRepo;
 import com.maxcoolsoft.bookme.service.impl.BarberServiceInterface;
 import org.modelmapper.ModelMapper;
@@ -80,5 +81,18 @@ public class BarberService implements BarberServiceInterface {
         List<Barber> allBarbers = barberRepo.findAllByIsActiveEquals(id);
         List<BarberDTO> barberDTOS = modelMapper.map(allBarbers, new TypeToken<List<BarberDTO>>(){}.getType());
         return barberDTOS;
+    }
+
+    @Override
+    public String deActivateBarber(int barberId) {
+        if(barberRepo.existsById(barberId)){
+            Barber barber = barberRepo.getReferenceById(barberId);
+            barber.setIsActive(0);
+
+            barberRepo.save(barber);
+            return "Barber De-Activated";
+        }else{
+            throw new RuntimeException("Barber not found.");
+        }
     }
 }

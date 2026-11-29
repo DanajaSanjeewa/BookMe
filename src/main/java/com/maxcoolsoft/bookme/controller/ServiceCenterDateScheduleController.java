@@ -24,6 +24,13 @@ public class ServiceCenterDateScheduleController {
         return serviceCenterDateScheduleService.updateServiceCenterDateSchedule(serviceCenterDateScheduleUpdateDTO);
     }
 
+    @PutMapping(
+            path = {"/deActivateServiceCenterDateSchedule/{id}"}
+    )
+    public String deActivateServiceCenterDateSchedule(@PathVariable (value = "id") int id){
+        return serviceCenterDateScheduleService.deActivateServiceCenterDateSchedule(id);
+    }
+
     @GetMapping(path = "/get-by-id", params = "serviceCenterDateScheduleId")
     public ServiceCenterDateScheduleDTO getServiceCenterDateScheduleById(@RequestParam(value = "serviceCenterDateScheduleId") int serviceCenterDateScheduleId){
         return serviceCenterDateScheduleService.getServiceCenterDateScheduleById(serviceCenterDateScheduleId);

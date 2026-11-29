@@ -25,6 +25,13 @@ public class BarberController {
         return barberService.updateBarber(barberDTO);
     }
 
+    @PutMapping(
+            path = {"/deActivateBarber/{id}"}
+    )
+    public String deActivateBarber(@PathVariable (value = "id") int id){
+        return barberService.deActivateBarber(id);
+    }
+
     @GetMapping(path = "/get-by-id", params = "barberId")
     public BarberDTO getBarberById(@RequestParam(value = "barberId") int barberId){
         return barberService.getBarberById(barberId);

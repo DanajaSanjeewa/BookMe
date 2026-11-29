@@ -2,6 +2,7 @@ package com.maxcoolsoft.bookme.service;
 
 import com.maxcoolsoft.bookme.dto.ServiceCenterDateScheduleDTO;
 import com.maxcoolsoft.bookme.dto.ServiceCenterDateScheduleUpdateDTO;
+import com.maxcoolsoft.bookme.entity.Barber;
 import com.maxcoolsoft.bookme.entity.ServiceCenterDateSchedule;
 import com.maxcoolsoft.bookme.repo.ServiceCenterDateScheduleRepo;
 import com.maxcoolsoft.bookme.service.impl.ServiceCenterDateScheduleServiceInterface;
@@ -77,5 +78,18 @@ public class ServiceCenterDateScheduleService implements ServiceCenterDateSchedu
         List<ServiceCenterDateSchedule> allServiceCenterDateSchedules = serviceCenterDateScheduleRepo.findAllByIsActiveEquals(id);
         List<ServiceCenterDateScheduleDTO> serviceCenterDateScheduleDTOS = modelMapper.map(allServiceCenterDateSchedules, new TypeToken<List<ServiceCenterDateScheduleDTO>>(){}.getType());
         return serviceCenterDateScheduleDTOS;
+    }
+
+    @Override
+    public String deActivateServiceCenterDateSchedule(int serviceCenterDateScheduleId) {
+        if(serviceCenterDateScheduleRepo.existsById(serviceCenterDateScheduleId)){
+            ServiceCenterDateSchedule serviceCenterDateSchedule = serviceCenterDateScheduleRepo.getReferenceById(serviceCenterDateScheduleId);
+            serviceCenterDateSchedule.setIsActive(0);
+
+            serviceCenterDateScheduleRepo.save(serviceCenterDateSchedule);
+            return "Service Center Date Schedule De-Activated";
+        }else{
+            throw new RuntimeException("Service Center Date Schedule not found.");
+        }
     }
 }

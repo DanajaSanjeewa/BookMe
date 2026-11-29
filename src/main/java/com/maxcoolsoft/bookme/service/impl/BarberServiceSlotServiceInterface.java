@@ -16,4 +16,6 @@ public interface BarberServiceSlotServiceInterface {
     String deleteBarberServiceSlot(int id);
 
     List<BarberServiceSlotDTO> getAllBarberServiceSlotsByActiveStatus(int id);
+
+    String deActivateBarberServiceSlot(int id);
 }

@@ -25,6 +25,13 @@ public class CustomerController {
         return customerService.updateCustomer(customerDTO);
     }
 
+    @PutMapping(
+            path = {"/deActivateCustomer/{id}"}
+    )
+    public String deActivateCustomer(@PathVariable (value = "id") int id){
+        return customerService.deActivateCustomer(id);
+    }
+
     @GetMapping(path = "/get-by-id", params = "customerId")
     public CustomerDTO getCustomerById(@RequestParam(value = "customerId") int customerId){
         return customerService.getCustomerById(customerId);

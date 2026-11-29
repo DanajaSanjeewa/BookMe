@@ -18,4 +18,6 @@ public interface ServiceCenterDateScheduleServiceInterface {
     String deleteServiceCenterDateSchedule(int id);
 
     List<ServiceCenterDateScheduleDTO> getAllServiceCenterDateSchedulesByActiveStatus(int id);
+
+    String deActivateServiceCenterDateSchedule(int id);
 }

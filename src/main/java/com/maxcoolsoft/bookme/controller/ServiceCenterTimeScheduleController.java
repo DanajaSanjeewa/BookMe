@@ -1,5 +1,6 @@
 package com.maxcoolsoft.bookme.controller;
 
+import com.maxcoolsoft.bookme.dto.ServiceCenterDateScheduleDTO;
 import com.maxcoolsoft.bookme.dto.ServiceCenterTimeScheduleDTO;
 import com.maxcoolsoft.bookme.dto.ServiceCenterTimeScheduleUpdateDTO;
 import com.maxcoolsoft.bookme.service.ServiceCenterTimeScheduleService;
@@ -35,6 +36,13 @@ public class ServiceCenterTimeScheduleController {
     public List<ServiceCenterTimeScheduleDTO> getAllServiceCenterTimeSchedules(){
         List<ServiceCenterTimeScheduleDTO> serviceCenterDateScheduleDTOS = serviceCenterTimeScheduleService.getAllServiceCenterTimeSchedules();
         return serviceCenterDateScheduleDTOS;
+    }
+
+    @PutMapping(
+            path = {"/deActivateServiceCenterTimeSchedule/{id}"}
+    )
+    public String deActivateServiceCenterTimeSchedule(@PathVariable (value = "id") int id){
+        return serviceCenterTimeScheduleService.deActivateServiceCenterTimeSchedule(id);
     }
 
     @DeleteMapping(

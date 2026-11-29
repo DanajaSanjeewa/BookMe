@@ -17,4 +17,6 @@ public interface ServiceCenterServiceInterface {
     String deleteServiceCenter(int id);
 
     List<ServiceCenterDTO> getAllServiceCentersByActiveStatus(int id);
+
+    String deActivateServiceCenter(int id);
 }
