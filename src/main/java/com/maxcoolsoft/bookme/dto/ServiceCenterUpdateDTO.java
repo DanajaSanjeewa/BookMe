@@ -1,7 +1,6 @@
 package com.maxcoolsoft.bookme.dto;
 
 import lombok.*;
-
 import java.util.ArrayList;
 
 @AllArgsConstructor

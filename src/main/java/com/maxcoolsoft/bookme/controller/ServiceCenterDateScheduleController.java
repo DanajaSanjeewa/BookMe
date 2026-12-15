@@ -1,5 +1,6 @@
 package com.maxcoolsoft.bookme.controller;
 
+import com.maxcoolsoft.bookme.dto.ServiceCenterDTO;
 import com.maxcoolsoft.bookme.dto.ServiceCenterDateScheduleDTO;
 import com.maxcoolsoft.bookme.dto.ServiceCenterDateScheduleUpdateDTO;
 import com.maxcoolsoft.bookme.service.ServiceCenterDateScheduleService;

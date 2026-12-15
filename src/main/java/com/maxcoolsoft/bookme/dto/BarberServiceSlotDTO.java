@@ -10,10 +10,7 @@ import lombok.*;
 public class BarberServiceSlotDTO {
     private Integer barberServiceSlotId;
     private String barberServiceSlotDescription;
-    private String serviceCenterTimeScheduleId;
-    private String barberId;
+    private int serviceCenterTimeScheduleId;
+    private int barberId;
     private int isActive;
-
-//    private String barberLocation;
-//    private Set<Orders> orders;
 }

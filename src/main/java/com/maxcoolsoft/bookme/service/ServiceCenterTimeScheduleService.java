@@ -2,7 +2,6 @@ package com.maxcoolsoft.bookme.service;
 
 import com.maxcoolsoft.bookme.dto.ServiceCenterTimeScheduleDTO;
 import com.maxcoolsoft.bookme.dto.ServiceCenterTimeScheduleUpdateDTO;
-import com.maxcoolsoft.bookme.entity.ServiceCenterDateSchedule;
 import com.maxcoolsoft.bookme.entity.ServiceCenterTimeSchedule;
 import com.maxcoolsoft.bookme.repo.ServiceCenterTimeScheduleRepo;
 import com.maxcoolsoft.bookme.service.impl.ServiceCenterTimeScheduleServiceInterface;
@@ -10,7 +9,6 @@ import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service

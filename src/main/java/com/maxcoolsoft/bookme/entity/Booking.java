@@ -21,12 +21,13 @@ public class Booking {
     private String bookingDate;
 
     @Column(name = "barber_service_slot_id", length = 300)
-    private String barberServiceSlotId;
+    private int barberServiceSlotId;
 
-    // Add service list requested
+    @Column(name = "barber_service_master_id", length = 300)
+    private int barberServiceMasterId;
 
     @Column(name = "customer_id", length = 300)
-    private String customerId;
+    private int customerId;
 
     @Column(name = "is_active", columnDefinition = "TINYINT default 1")
     private int isActive;

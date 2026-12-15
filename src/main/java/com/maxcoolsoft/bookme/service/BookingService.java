@@ -2,7 +2,6 @@ package com.maxcoolsoft.bookme.service;
 
 import com.maxcoolsoft.bookme.dto.BookingDTO;
 import com.maxcoolsoft.bookme.dto.BookingUpdateDTO;
-import com.maxcoolsoft.bookme.entity.BarberServiceSlot;
 import com.maxcoolsoft.bookme.entity.Booking;
 import com.maxcoolsoft.bookme.repo.BookingRepo;
 import com.maxcoolsoft.bookme.service.impl.BookingServiceInterface;
@@ -87,7 +86,6 @@ public class BookingService implements BookingServiceInterface {
         if(bookingRepo.existsById(bookingId)){
             Booking booking = bookingRepo.getReferenceById(bookingId);
             booking.setIsActive(0);
-
             bookingRepo.save(booking);
             return "Booking De-Activated";
         }else{

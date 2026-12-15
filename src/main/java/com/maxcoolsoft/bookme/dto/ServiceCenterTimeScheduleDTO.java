@@ -11,7 +11,7 @@ public class ServiceCenterTimeScheduleDTO {
 
     private Integer serviceCenterTimeScheduleId;
     // Foreign key need to add from ServiceCenterDateSchedule
-    private Integer serviceCenterTimeScheduleDate_Id;
+    private Integer serviceCenterTimeScheduleDateId;
     private String serviceCenterTimeScheduleOpeningTime;
     private String serviceCenterTimeScheduleClosingTime;
     private int isActive;

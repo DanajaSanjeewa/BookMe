@@ -21,15 +21,6 @@ public class CustomerService implements CustomerServiceInterface {
     private ModelMapper modelMapper;
     @Override
     public String saveCustomer(CustomerDTO customerDTO) {
-        System.out.println(customerDTO.getCustomerName());
-
-//        Customer customer = new Customer();
-//        customer.setCustomerId(customerDTO.getCustomerId());
-//        customer.setCustomerName(customerDTO.getCustomerName());
-//        customer.setCustomerAddress(customerDTO.getCustomerAddress());
-//        customer.setContactNumber(customerDTO.getContactNumber());
-//        customer.setIsActive(customerDTO.getIsActive());
-
         Customer customer = modelMapper.map(customerDTO, Customer.class);
         customerRepo.save(customer);
         return "Customer Saved";
@@ -68,14 +59,6 @@ public class CustomerService implements CustomerServiceInterface {
     public CustomerDTO getCustomerById(int customerId) {
         if(customerRepo.existsById(customerId)){
             Customer customer = customerRepo.getReferenceById(customerId);
-
-//            CustomerDTO customerDTO = new CustomerDTO();
-//            customerDTO.setCustomerId(customer.getCustomerId());
-//            customerDTO.setCustomerName(customer.getCustomerName());
-//            customerDTO.setCustomerAddress(customer.getCustomerAddress());
-//            customerDTO.setContactNumber(customer.getContactNumber());
-//            customerDTO.setIsActive(customer.getIsActive());
-
             CustomerDTO customerDTO = modelMapper.map(customer, CustomerDTO.class);
 
             return customerDTO;
@@ -89,18 +72,6 @@ public class CustomerService implements CustomerServiceInterface {
 
     public List<CustomerDTO> getAllCustomers() {
         List<Customer> allCustomers = customerRepo.findAll();
-//        List<CustomerDTO> customerDTOS = new ArrayList<>();
-//        for(Customer customer : allCustomers) {
-//
-//            CustomerDTO customerDTO = new CustomerDTO();
-//            customerDTO.setCustomerId(customer.getCustomerId());
-//            customerDTO.setCustomerName(customer.getCustomerName());
-//            customerDTO.setCustomerAddress(customer.getCustomerAddress());
-//            customerDTO.setContactNumber(customeretIsActive());
-//
-//            customerDTOS.add(customerDTO).getContactNumber());
-////            customerDTO.setIsActive(customer.g;
-//        }
         List<CustomerDTO> customerDTOS = modelMapper.map(allCustomers, new TypeToken<List<CustomerDTO>>(){}.getType());
         return customerDTOS;
     }
@@ -118,18 +89,6 @@ public class CustomerService implements CustomerServiceInterface {
     @Override
     public List<CustomerDTO> getAllCustomersByActiveStatus(int id) {
         List<Customer> allCustomers = customerRepo.findAllByIsActiveEquals(id);
-//        List<CustomerDTO> customerDTOS = new ArrayList<>();
-//        for(Customer customer : allCustomers) {
-//
-//            CustomerDTO customerDTO = new CustomerDTO();
-//            customerDTO.setCustomerId(customer.getCustomerId());
-//            customerDTO.setCustomerName(customer.getCustomerName());
-//            customerDTO.setCustomerAddress(customer.getCustomerAddress());
-//            customerDTO.setContactNumber(customer.getContactNumber());
-//            customerDTO.setIsActive(customer.getIsActive());
-//
-//            customerDTOS.add(customerDTO);
-//        }
         List<CustomerDTO> customerDTOS = modelMapper.map(allCustomers, new TypeToken<List<CustomerDTO>>(){}.getType());
         return customerDTOS;
     }

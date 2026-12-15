@@ -1,11 +1,17 @@
 package com.maxcoolsoft.bookme.controller;
 
+import com.maxcoolsoft.bookme.dto.ServiceCenterDTO;
 import com.maxcoolsoft.bookme.dto.ServiceCenterDateScheduleDTO;
 import com.maxcoolsoft.bookme.dto.ServiceCenterTimeScheduleDTO;
 import com.maxcoolsoft.bookme.dto.ServiceCenterTimeScheduleUpdateDTO;
+import com.maxcoolsoft.bookme.entity.ServiceCenterDateSchedule;
+import com.maxcoolsoft.bookme.service.ServiceCenterDateScheduleService;
 import com.maxcoolsoft.bookme.service.ServiceCenterTimeScheduleService;
+import com.maxcoolsoft.bookme.util.DateHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -14,6 +20,9 @@ import java.util.List;
 public class ServiceCenterTimeScheduleController {
     @Autowired
     private ServiceCenterTimeScheduleService serviceCenterTimeScheduleService;
+
+    @Autowired
+    private ServiceCenterDateScheduleService serviceCenterDateScheduleService;
 
     @PostMapping("/saveServiceCenterTimeSchedule")
     public String saveServiceCenterTimeSchedule(@RequestBody ServiceCenterTimeScheduleDTO serviceCenterDateScheduleDTO){

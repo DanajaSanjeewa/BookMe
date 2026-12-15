@@ -17,7 +17,7 @@ public class ServiceCenterTimeSchedule {
     private Integer serviceCenterTimeScheduleId;
 
     // Foreign key need to add from ServiceCenterDateSchedule
-    @Column(name = "service_center_time_schedule-date_Id", length = 100)
+    @Column(name = "service_center_time_schedule_date_Id", length = 100)
     private Integer serviceCenterTimeScheduleDateId;
 
     @Column(name = "service_center_time_schedule_opening_time", length = 100)

@@ -1,11 +1,9 @@
 package com.maxcoolsoft.bookme.controller;
 
-import com.maxcoolsoft.bookme.dto.BarberServiceSlotDTO;
-import com.maxcoolsoft.bookme.dto.BarberServiceSlotUpdateDTO;
-import com.maxcoolsoft.bookme.service.BarberServiceSlotService;
+import com.maxcoolsoft.bookme.dto.*;
+import com.maxcoolsoft.bookme.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController

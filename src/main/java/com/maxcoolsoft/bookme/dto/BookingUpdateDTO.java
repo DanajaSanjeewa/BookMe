@@ -11,11 +11,8 @@ import lombok.*;
 public class BookingUpdateDTO {
     private Integer bookingId;
     private String bookingDate;
-    private String barberServiceSlotId;
-    private String customerId;
-
-//    private Set<ServiceCenter> serviceCenter;
-//    private String bookingOpeningTime;
-//    private String bookingClosingTime;
+    private int barberServiceSlotId;
+    private int barberServiceMasterId;
+    private int customerId;
 
 }

@@ -3,7 +3,6 @@ package com.maxcoolsoft.bookme.service;
 import com.maxcoolsoft.bookme.dto.BarberDTO;
 import com.maxcoolsoft.bookme.dto.BarberUpdateDTO;
 import com.maxcoolsoft.bookme.entity.Barber;
-import com.maxcoolsoft.bookme.entity.Customer;
 import com.maxcoolsoft.bookme.repo.BarberRepo;
 import com.maxcoolsoft.bookme.service.impl.BarberServiceInterface;
 import org.modelmapper.ModelMapper;

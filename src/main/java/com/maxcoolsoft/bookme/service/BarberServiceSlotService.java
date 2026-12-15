@@ -2,15 +2,12 @@ package com.maxcoolsoft.bookme.service;
 
 import com.maxcoolsoft.bookme.dto.*;
 import com.maxcoolsoft.bookme.entity.BarberServiceSlot;
-import com.maxcoolsoft.bookme.entity.BarberServiceSlot;
-import com.maxcoolsoft.bookme.entity.ServiceCenter;
 import com.maxcoolsoft.bookme.repo.BarberServiceSlotRepo;
 import com.maxcoolsoft.bookme.service.impl.BarberServiceSlotServiceInterface;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service

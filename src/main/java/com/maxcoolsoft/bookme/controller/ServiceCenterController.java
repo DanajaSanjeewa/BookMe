@@ -21,7 +21,7 @@ public class ServiceCenterController {
     }
 
     @PutMapping("/updateServiceCenter")
-    public String updateCenterService(@RequestBody ServiceCenterUpdateDTO serviceCenterUpdateDTO){
+    public String updateServiceCenter(@RequestBody ServiceCenterUpdateDTO serviceCenterUpdateDTO){
         return serviceCenterService.updateServiceCenter(serviceCenterUpdateDTO);
     }
 

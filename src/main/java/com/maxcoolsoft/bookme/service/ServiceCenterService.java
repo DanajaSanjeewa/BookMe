@@ -3,14 +3,12 @@ package com.maxcoolsoft.bookme.service;
 import com.maxcoolsoft.bookme.dto.ServiceCenterDTO;
 import com.maxcoolsoft.bookme.dto.ServiceCenterUpdateDTO;
 import com.maxcoolsoft.bookme.entity.ServiceCenter;
-import com.maxcoolsoft.bookme.entity.ServiceCenterTimeSchedule;
 import com.maxcoolsoft.bookme.repo.ServiceCenterRepo;
 import com.maxcoolsoft.bookme.service.impl.ServiceCenterServiceInterface;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service

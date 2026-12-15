@@ -4,8 +4,6 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
-
-import java.sql.Time;
 import java.util.ArrayList;
 
 @Entity
@@ -27,12 +25,6 @@ public class Barber {
 
     @Column(name = "barber_email", length = 100)
     private String barberEmail;
-
-//    @Column(name = "barber_time_in")
-//    private Time barberTimeIn;
-//
-//    @Column(name = "barber_time_out")
-//    private Time barberTimeOut;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "contact_number", columnDefinition = "json")
